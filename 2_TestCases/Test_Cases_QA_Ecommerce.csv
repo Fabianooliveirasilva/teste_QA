@@ -1,0 +1,31 @@
+ID,Module,Test Case,Steps,Expected Result,Status
+TC01,Login,Valid login,"Open login page; enter valid email; enter valid password; click Login",Access granted and redirected to authenticated area,Not Run
+TC02,Login,Incorrect password,"Open login page; enter valid email; enter incorrect password; click Login",Invalid credentials error message is displayed,Not Run
+TC03,Login,Unregistered email,"Open login page; enter non-existing email; enter password; click Login",Message indicates user does not exist,Not Run
+TC04,Login,Empty fields,"Click Login without filling in fields",Required field validation is displayed,Not Run
+TC05,Login,Invalid email format,"Enter email in invalid format; enter password; click Login",Email format validation message is displayed,Not Run
+TC06,Login,Logout,"Log in successfully; click Logout",Session is closed and user is redirected to login,Not Run
+TC07,Registration,Successful registration,"Open signup page; fill valid unique data; confirm registration",Account is created successfully,Not Run
+TC08,Registration,Registration with duplicate email,"Open signup page; enter already registered email; submit",Message indicates email already exists,Not Run
+TC09,Registration,Required fields empty,"Open signup page; leave name/email empty; submit",Validation messages are shown for required fields,Not Run
+TC10,Registration,Name with special characters,"Fill name with valid special characters; submit",Registration is accepted if business rules are met,Not Run
+TC11,Registration,Invalid minimum password,"Fill form with password below minimum length; submit",Password policy message is displayed,Not Run
+TC12,Registration,Profile data persistence,"Register user; fill address and phone; save",Profile data is saved correctly,Not Run
+TC13,Cart,Add product from listing,"Open Products page; add product to cart",Product is visible in cart with quantity 1,Not Run
+TC14,Cart,Add multiple products,"Add two different products to cart",Both products are visible and accumulated total is correct,Not Run
+TC15,Cart,Increase quantity,"Open cart; increase quantity for one product",Quantity is updated and subtotal is recalculated,Not Run
+TC16,Cart,Remove product,"Open cart; remove one product",Product is removed and total is updated,Not Run
+TC17,Cart,Empty cart,"Remove all products from cart",Empty cart message or visual state is displayed,Not Run
+TC18,Cart,Consistent price and subtotal,"Add product; validate unit price x quantity",Subtotal matches the math operation,Not Run
+TC19,Cart,Cart persistence after login,"Add product without login; then log in",Cart keeps products after authentication,Not Run
+TC20,Cart,Navigation from cart to checkout,"With products in cart; click Proceed to Checkout",Access to checkout flow is granted,Not Run
+TC21,Checkout,Checkout with authenticated user,"Valid login; products in cart; start checkout",Address, summary, and payment option are displayed,Not Run
+TC22,Checkout,Checkout without login,"Products in cart; try checkout without session",Authentication is required before continuing,Not Run
+TC23,Checkout,Optional comment field,"During checkout; fill order comment",Comment is accepted without blocking purchase,Not Run
+TC24,Checkout,Required purchase fields,"Try confirming purchase with incomplete data",Validation messages are shown for required fields,Not Run
+TC25,Checkout,Successful order confirmation,"Complete checkout with valid data; confirm",Successful purchase confirmation message is displayed,Not Run
+TC26,Checkout,Cancellation during checkout,"Start checkout; return to cart",Information is not lost and navigation remains stable,Not Run
+TC27,Checkout,Retry after payment error,"Force validation error and retry",System allows correction and a new confirmation attempt,Not Run
+TC28,API,GET users returns 200,"Run GET https://reqres.in/api/users?page=2",Status code 200 and users list returned,Not Run
+TC29,API,POST login successful,"Run POST /api/login with valid credentials",Status 200 and token in JSON response,Not Run
+TC30,API,POST login failed,"Run POST /api/login without password",Status 400 and controlled error message,Not Run
